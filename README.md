@@ -2,6 +2,12 @@
 
 Painel interativo e autocontido para análise de abastecimentos exportados do [app Carango](https://play.google.com/store/apps/details?id=br.com.carango&hl=pt_BR). Descobre qual combustível é mais vantajoso, simula custos e apresenta gráficos de evolução — tudo 100% no navegador, sem envio de dados a servidores.
 
+## Screenshots
+
+| Página Início | Painel Consumo |
+|:---:|:---:|
+| ![Página Início](example/inicio.png) | ![Painel Consumo](example/painel_consumo.png) |
+
 ## Funcionalidades
 
 | # | Recurso | Descrição |
