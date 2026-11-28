@@ -66,6 +66,7 @@ painel_carango/
 
 1. No Google Sites, crie duas páginas com navegação superior: **Início** e **Painel Consumo**.
 2. Incorpore `index.html` na página Início e `painel_consumo.html` na página Painel Consumo via **Incorporar código** (iframe).
+3. Publicação exemplo no Google sites: [https://sites.google.com/view/consumo-carango/início](https://sites.google.com/view/consumo-carango/início)
 
 ### Uso Local
 
