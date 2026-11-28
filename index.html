@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Início — Painel de Combustível e Consumo</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --etanol: #10b981;
+      --etanol-soft: #ecfdf5;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-left: 6px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .hero h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 780px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-note {
+      background: var(--etanol-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 0.86rem;
+      color: #065f46;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover { background: #1d4ed8; }
+
+    .card-title { font-size: 0.98rem; font-weight: 700; color: var(--text); }
+    .card-subtitle { font-size: 0.8rem; color: var(--text-muted); }
+
+    code {
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="tag">App Carango • Análise de Abastecimentos</span>
+      <h1>Painel de Combustível e Consumo</h1>
+      <p>
+        Ferramenta interativa para descobrir <strong>qual combustível é mais vantajoso</strong> com base no histórico real de abastecimentos, além de simular custos na bomba e estimar gastos de percursos urbanos ou em estrada.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2><span class="card-num">1</span> Veredito de Custo-Benefício</h2>
+        <p>Compara os combustíveis utilizados pelo menor <strong>R$/km</strong> em ciclos reais de tanque cheio:</p>
+        <ul>
+          <li>Indica o combustível mais econômico e a economia estimada a cada <strong>1.000 km</strong>.</li>
+          <li>Calcula a <strong>equivalência real</strong> (Etanol &divide; Gasolina) do veículo em vez da regra genérica de 70%.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="card-num">2</span> Simuladores Integrados</h2>
+        <ul>
+          <li><strong>Preço na Bomba:</strong> informe os preços atuais e veja qual combustível rende menor custo/km hoje.</li>
+          <li><strong>Custo de Percurso:</strong> estime o gasto total de um trajeto selecionando <em>Viagem (Estrada)</em> ou <em>Urbano</em>, distância e combustível.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="card-num">3</span> Filtros e Trechos (Viagem / Urbano)</h2>
+        <ul>
+          <li>Filtre por <strong>período</strong>, <strong>combustível</strong>, <strong>posto</strong> e <strong>tipo de uso</strong>.</li>
+          <li>Classificação automática de ciclos de <strong>Viagem</strong> vs. <strong>Urbano</strong> (com possibilidade de ajuste manual na tabela).</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="card-num">4</span> Gráficos e Comparativo de Postos</h2>
+        <ul>
+          <li>4 gráficos interativos (<strong>R$/km</strong>, <strong>km/L</strong>, <strong>Preço/L</strong> e <strong>Gasto Mensal</strong>) com expansão em tela cheia.</li>
+          <li>Ranking de postos por preço médio e rendimento, além do histórico completo ordenável e pesquisável.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="card-num">5</span> Atualização por Arquivo (.xls)</h2>
+        <ul>
+          <li>Importe novas exportações <code>.xls</code> do <a href="https://play.google.com/store/apps/details?id=br.com.carango&amp;hl=pt_BR" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;text-decoration:none;">app Carango</a> diretamente no painel para atualizar todos os dados na hora.</li>
+          <li>Processamento 100% local no navegador, sem envio de dados a servidores externos.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="card-num">6</span> Privacidade</h2>
+        <ul>
+          <li>Qualquer placa identificada no arquivo é mascarada automaticamente no padrão <code>A**-**XX</code> / <code>A****XX</code>.</li>
+          <li>Uma seção de <strong>Metodologia</strong> no rodapé detalha todas as regras e fórmulas utilizadas.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="footer-note">
+      <span><strong>Como acessar:</strong> utilize o botão <strong>Painel Consumo</strong> no menu superior para abrir o painel interativo completo.</span>
+      <span>Fonte dos dados: <a href="https://play.google.com/store/apps/details?id=br.com.carango&amp;hl=pt_BR" target="_blank" rel="noopener noreferrer" style="color:#047857;font-weight:700;">App Carango (Google Play)</a></span>
+    </section>
+
+    <section class="card">
+      <details id="methodologyDetails">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <div class="card-title">Metodologia, Regras e Detalhamento dos Cálculos</div>
+            <div class="card-subtitle">Clique para expandir as regras de classificação de viagem, ciclos de tanque cheio, layout do .xls e privacidade</div>
+          </div>
+          <span class="badge" id="methodologyToggleBadge">Ver detalhes</span>
+        </summary>
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;font-size:0.83rem;color:var(--text);">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <div style="font-weight:700;margin-bottom:6px;color:var(--primary);">1. Ciclos de Tanque Cheio (km/L e R$/km)</div>
+            <ul style="padding-left:18px;display:flex;flex-direction:column;gap:4px;color:var(--text-muted);">
+              <li>Os registros são ordenados cronologicamente pelo <strong>odômetro</strong>.</li>
+              <li>Um ciclo válido fecha entre dois abastecimentos com <strong>Tanque cheio? = Sim</strong>.</li>
+              <li>Abastecimentos parciais (<strong>Não</strong>) intermediários têm seu volume e custo somados até o próximo tanque cheio.</li>
+              <li>Os ciclos são calculados sobre o histórico completo <em>antes</em> dos filtros, evitando distorções ao filtrar por posto ou combustível.</li>
+            </ul>
+          </div>
+
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <div style="font-weight:700;margin-bottom:6px;color:var(--primary);">2. Classificação de Trechos (Viagem vs. Urbano)</div>
+            <p style="color:var(--text-muted);margin-bottom:6px;">Cada ciclo completo recebe uma pontuação comparada às medianas do próprio combustível (<strong>score &ge; 3 = Viagem</strong>):</p>
+            <ul style="padding-left:18px;display:flex;flex-direction:column;gap:4px;color:var(--text-muted);">
+              <li><strong>Rendimento (km/L):</strong> <code>+2</code> se &ge; 15% acima da mediana; <code>+1</code> se &ge; 7% acima.</li>
+              <li><strong>Intensidade (km/dia):</strong> <code>+2</code> se &ge; 45 km/dia; <code>+1</code> se &ge; máx(30; 1,4 &times; mediana).</li>
+              <li><strong>Distância do ciclo:</strong> <code>+1</code> se &ge; 5% acima da mediana de distância.</li>
+              <li><strong>Uso urbano lento:</strong> <code>-2</code> se duração &ge; 18 dias com &lt; 30 km/dia.</li>
+              <li><strong>Ajuste manual:</strong> clique no badge na coluna <em>Uso</em> da tabela para alternar manualmente (marcado com <code>*</code>).</li>
+            </ul>
+          </div>
+
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <div style="font-weight:700;margin-bottom:6px;color:var(--primary);">3. Vantagem, Equivalência e Simuladores</div>
+            <ul style="padding-left:18px;display:flex;flex-direction:column;gap:4px;color:var(--text-muted);">
+              <li><strong>Mais vantajoso:</strong> menor <strong>R$/km</strong> médio nos ciclos do filtro ativo, com economia projetada a cada 1.000 km.</li>
+              <li><strong>Equivalência real:</strong> usa a razão real <code>km/L Etanol &divide; km/L Gasolina</code> do veículo em vez da regra genérica de 70%.</li>
+              <li><strong>Simulador de Preço na Bomba:</strong> projeta o R$/km para os preços digitados usando o km/L real do filtro atual.</li>
+              <li><strong>Simulador de Percurso:</strong> calcula <code>Distância &times; R$/km</code> usando estritamente os ciclos do tipo de trecho escolhido (Estrada ou Urbano).</li>
+            </ul>
+          </div>
+
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;">
+            <div style="font-weight:700;margin-bottom:6px;color:var(--primary);">4. Importação Local e Privacidade</div>
+            <ul style="padding-left:18px;display:flex;flex-direction:column;gap:4px;color:var(--text-muted);">
+              <li>A leitura dos arquivos <code>.xls</code> (BIFF8/OLE2) e <code>.csv</code> ocorre 100% no navegador, sem envio de dados a servidores externos.</li>
+              <li>Dados importados e ajustes manuais ficam salvos apenas localmente no navegador (<code>localStorage</code>).</li>
+              <li>Qualquer placa no padrão brasileiro (<code>AAA-XAXX</code> / <code>AAA-XXXX</code>, com ou sem hífen) é mascarada para <code>A**-**XX</code> / <code>A****XX</code> na apresentação.</li>
+            </ul>
+          </div>
+
+          <div style="grid-column:1 / -1;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div style="font-weight:700;color:var(--primary);">5. Layout do Arquivo .xls (Padrão Carango) e Template</div>
+              <button class="btn" type="button" id="btnDownloadTemplate">⬇ Baixar Template .xls</button>
+            </div>
+            <p style="color:var(--text-muted);">
+              O arquivo deve conter uma aba chamada <strong>Abastecimentos</strong> com cabeçalho na linha 1. Campos numéricos podem usar vírgula decimal (padrão PT-BR, ex.: <code>4,49</code>) ou formato numérico do Excel.
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;color:var(--text-muted);">
+              <div><strong>Colunas principais:</strong></div>
+              <div></div>
+              <div><code>Data</code> — formato <code>dd/mm/aa</code> ou <code>dd/mm/aaaa</code></div>
+              <div><code>Odômetro</code> — quilometragem inteira (ex.: <code>50350</code>)</div>
+              <div><code>Posto de combustível</code> — nome do posto</div>
+              <div><code>Custo total</code> — valor total pago em R$</div>
+              <div><code>Primeiro Combustível</code> — ex.: <code>Etanol</code>, <code>Gasolina</code>, <code>Gasolina Aditivada</code></div>
+              <div><code>Preço</code> — preço por litro (R$/L)</div>
+              <div><code>Volume</code> — litros abastecidos</div>
+              <div><code>Custo</code> — valor do combustível (R$)</div>
+              <div><code>Tanque cheio?</code> — <code>Sim</code> ou <code>Não</code></div>
+              <div><code>Motivo</code> / <code>Observação</code> — opcionais (padrão Carango)</div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    function buildTemplateXLS(sheetName, rows) {
+      const recs = [];
+      const pushRec = (type, bytes) => {
+        const out = new Uint8Array(4 + bytes.length);
+        const dv = new DataView(out.buffer);
+        dv.setUint16(0, type, true);
+        dv.setUint16(2, bytes.length, true);
+        out.set(bytes, 4);
+        recs.push(out);
+      };
+      const u16 = (v) => [v & 0xFF, (v >> 8) & 0xFF];
+      const u32 = (v) => [v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF, (v >> 24) & 0xFF];
+      const biffStr16 = (str) => {
+        const out = [...u16(str.length), 1];
+        for (let i = 0; i < str.length; i++) {
+          const c = str.charCodeAt(i);
+          out.push(c & 0xFF, (c >> 8) & 0xFF);
+        }
+        return new Uint8Array(out);
+      };
+      const biffShortStr16 = (str) => {
+        const out = [str.length & 0xFF, 1];
+        for (let i = 0; i < str.length; i++) {
+          const c = str.charCodeAt(i);
+          out.push(c & 0xFF, (c >> 8) & 0xFF);
+        }
+        return new Uint8Array(out);
+      };
+
+      pushRec(0x0809, new Uint8Array([...u16(0x0600), ...u16(0x0005), ...u16(0x0DBB), ...u16(0x07CC), ...u32(0), ...u32(0x0006)]));
+      pushRec(0x0042, new Uint8Array(u16(1200)));
+      pushRec(0x00E0, new Uint8Array(20));
+
+      const bsData = new Uint8Array([0,0,0,0, 0,0, ...biffShortStr16(sheetName)]);
+      const bsIdx = recs.length;
+      pushRec(0x0085, bsData);
+      pushRec(0x000A, new Uint8Array(0));
+
+      const sheetBofOffset = recs.reduce((s, r) => s + r.length, 0);
+      new DataView(recs[bsIdx].buffer).setUint32(4, sheetBofOffset, true);
+
+      pushRec(0x0809, new Uint8Array([...u16(0x0600), ...u16(0x0010), ...u16(0x0DBB), ...u16(0x07CC), ...u32(0), ...u32(0x0006)]));
+      pushRec(0x0200, new Uint8Array([...u32(0), ...u32(rows.length), ...u16(0), ...u16(rows[0]?.length || 0), ...u16(0)]));
+      for (let r = 0; r < rows.length; r++) {
+        for (let c = 0; c < rows[r].length; c++) {
+          const val = String(rows[r][c] ?? '');
+          const strBytes = biffStr16(val);
+          const cell = new Uint8Array(6 + strBytes.length);
+          const cdv = new DataView(cell.buffer);
+          cdv.setUint16(0, r, true);
+          cdv.setUint16(2, c, true);
+          cdv.setUint16(4, 0, true);
+          cell.set(strBytes, 6);
+          pushRec(0x0204, cell);
+        }
+      }
+      pushRec(0x000A, new Uint8Array(0));
+
+      const wbLen = recs.reduce((s, r) => s + r.length, 0);
+      const wbSectors = Math.max(8, Math.ceil(wbLen / 512));
+      const wbBuf = new Uint8Array(wbSectors * 512);
+      let pos = 0;
+      for (const r of recs) { wbBuf.set(r, pos); pos += r.length; }
+
+      const totalSectors = 2 + wbSectors;
+      const out = new Uint8Array((1 + totalSectors) * 512);
+      const dv = new DataView(out.buffer);
+
+      out.set([0xD0,0xCF,0x11,0xE0,0xA1,0xB1,0x1A,0xE1], 0);
+      dv.setUint16(24, 0x003E, true);
+      dv.setUint16(26, 0x0003, true);
+      dv.setUint16(28, 0xFFFE, true);
+      dv.setUint16(30, 9, true);
+      dv.setUint16(32, 6, true);
+      dv.setUint32(44, 1, true);
+      dv.setUint32(48, 1, true);
+      dv.setUint32(56, 4096, true);
+      dv.setUint32(60, 0xFFFFFFFE, true);
+      dv.setUint32(68, 0xFFFFFFFE, true);
+      for (let i = 0; i < 109; i++) dv.setUint32(76 + i * 4, i === 0 ? 0 : 0xFFFFFFFF, true);
+
+      const fatOff = 512;
+      for (let i = 0; i < 128; i++) dv.setUint32(fatOff + i * 4, 0xFFFFFFFF, true);
+      dv.setUint32(fatOff + 0 * 4, 0xFFFFFFFD, true);
+      dv.setUint32(fatOff + 1 * 4, 0xFFFFFFFE, true);
+      for (let s = 0; s < wbSectors; s++) {
+        dv.setUint32(fatOff + (2 + s) * 4, s === wbSectors - 1 ? 0xFFFFFFFE : (2 + s + 1), true);
+      }
+
+      const dirOff = 1024;
+      const writeDirEntry = (idx, name, type, startSec, size, childDid = 0xFFFFFFFF) => {
+        const off = dirOff + idx * 128;
+        for (let i = 0; i < name.length; i++) dv.setUint16(off + i * 2, name.charCodeAt(i), true);
+        dv.setUint16(off + 64, (name.length + 1) * 2, true);
+        out[off + 66] = type;
+        out[off + 67] = 1;
+        dv.setUint32(off + 68, 0xFFFFFFFF, true);
+        dv.setUint32(off + 72, 0xFFFFFFFF, true);
+        dv.setUint32(off + 76, childDid, true);
+        dv.setUint32(off + 116, startSec, true);
+        dv.setUint32(off + 120, size, true);
+      };
+      writeDirEntry(0, 'Root Entry', 5, 0xFFFFFFFE, 0, 1);
+      writeDirEntry(1, 'Workbook', 2, 2, wbBuf.length);
+
+      out.set(wbBuf, 1536);
+      return out;
+    }
+
+    const detailsEl = document.getElementById('methodologyDetails');
+    const detailsBadge = document.getElementById('methodologyToggleBadge');
+    if (detailsEl) {
+      detailsEl.addEventListener('toggle', () => {
+        if (detailsBadge) detailsBadge.textContent = detailsEl.open ? 'Ocultar detalhes' : 'Ver detalhes';
+        if (detailsEl.open) {
+          requestAnimationFrame(() => detailsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        }
+      });
+    }
+
+    document.getElementById('btnDownloadTemplate')?.addEventListener('click', () => {
+      const headers = ['Data','Odômetro','Posto de combustível','Custo total','Primeiro Combustível','Preço','Volume','Custo','Tanque cheio?','Segundo Combustível','Preço','Volume','Custo','Tanque cheio?','Terceiro Combustível','Preço','Volume','Custo','Tanque cheio?','Motivo','Observação'];
+      const sample1 = ['28/11/26','50350','Posto Exemplo','200,00','Gasolina Aditivada','6,25','32,00','200,00','Sim','','','','','','','','','','','Trabalho','Exemplo de preenchimento'];
+      const sample2 = ['15/11/26','50000','Posto Exemplo','180,00','Etanol','4,50','40,00','180,00','Sim','','','','','','','','','','','Trabalho',''];
+      const bytes = buildTemplateXLS('Abastecimentos', [headers, sample1, sample2]);
+      const blob = new Blob([bytes], { type: 'application/vnd.ms-excel' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'modelo_abastecimentos_carango.xls';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  </script>
+</body>
+</html>

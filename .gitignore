@@ -1,0 +1,3 @@
+# Dados reais de exportação — não versionar
+*.xls
+!template/*.xls
