@@ -4,6 +4,10 @@ Painel interativo e autocontido para análise de abastecimentos exportados do [a
 
 ## Screenshots
 
+- Full-page screenshots are stored in `example/`:
+  - `example/full_index.png` – Página Início inteira
+  - `example/full_painel_consumo.png` – Painel Consumo inteiro
+
 | Página Início | Painel Consumo |
 |:---:|:---:|
 | ![Página Início](example/inicio.png) | ![Painel Consumo](example/painel_consumo.png) |
