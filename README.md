@@ -4,13 +4,27 @@ Painel interativo e autocontido para análise de abastecimentos exportados do [a
 
 ## Screenshots
 
-- Full-page screenshots are stored in `example/`:
-  - `example/full_index.png` – Página Início inteira
-  - `example/full_painel_consumo.png` – Painel Consumo inteiro
+### Página Início
 
-| Página Início | Painel Consumo |
+| Prévia | Full-page |
 |:---:|:---:|
-| ![Página Início](example/inicio.png) | ![Painel Consumo](example/painel_consumo.png) |
+| ![Página Início](example/inicio.png) | ![Página Início completa](example/full_index.png) |
+
+### Painel Consumo
+
+| Topo (filtros · KPIs · veredito · simuladores) |
+|:---:|
+| ![Topo do Painel](example/painel_consumo_top.png) |
+
+| Meio (gráficos SVG) |
+|:---:|
+| ![Gráficos](example/painel_consumo_mid.png) |
+
+| Fundo (tabela de postos e histórico) |
+|:---:|
+| ![Tabelas](example/painel_consumo_bot.png) |
+
+> Captura full-page completa em [`example/painel_consumo_full.png`](example/painel_consumo_full.png) · Prévia reduzida em [`example/painel_consumo.png`](example/painel_consumo.png)
 
 ## Funcionalidades
 
@@ -29,6 +43,15 @@ Painel interativo e autocontido para análise de abastecimentos exportados do [a
 painel_carango/
 ├── index.html                        # Página Início (cards de funcionalidades, metodologia, template .xls)
 ├── painel_consumo.html               # Painel interativo completo
+├── example/
+│   ├── inicio.png                    # Prévia da Página Início
+│   ├── full_index.png                # Full-page da Página Início
+│   ├── painel_consumo.png            # Prévia do Painel Consumo
+│   ├── painel_consumo_full.png       # Full-page do Painel Consumo
+│   ├── painel_consumo_top.png        # Topo: filtros, KPIs, veredito, simuladores
+│   ├── painel_consumo_mid.png        # Meio: gráficos SVG
+│   ├── painel_consumo_bot.png        # Fundo: tabelas de postos e histórico
+│   └── capture.py                    # Script Playwright para regenerar screenshots
 ├── template/
 │   └── modelo_abastecimentos_carango.xls  # Template .xls pronto para uso
 ├── GEMINI.md                         # Guia técnico do projeto (regras de negócio e arquitetura)
