@@ -6,9 +6,9 @@ Projeto composto por páginas HTML autocontidas (sem dependências externas de C
 > **Restrição importante:** Não converter esta pasta em um repositório Git (`git init`), salvo solicitação explícita do usuário.
 
 ## Arquivos do Workspace
-- [index.html](file:///home/rseidel/workspace_git/painel_carango/index.html) — Página **Início** para o Google Sites. Apresenta de forma sucinta os recursos do painel, dá crédito ao app Carango (`https://play.google.com/store/apps/details?id=br.com.carango&hl=pt_BR`) e contém a seção expansível **Metodologia, Regras e Detalhamento dos Cálculos** (com rolagem automática ao abrir), especificação do layout `.xls` e botão **Baixar Template .xls** (`buildTemplateXLS`, gerando arquivo BIFF8/OLE2 válido com registro `DIMENSIONS`).
-- [painel_consumo.html](file:///home/rseidel/workspace_git/painel_carango/painel_consumo.html) — Página **Painel Consumo** para o Google Sites. Painel interativo completo com dados iniciais embutidos e importação local de novos arquivos `.xls`/`.csv`.
-- [RBC4C57_2026-11-28_07-27-08.xls](file:///home/rseidel/workspace_git/painel_carango/RBC4C57_2026-11-28_07-27-08.xls) — Exportação de referência do app Carango (formato binário `CDFV2 Microsoft Excel` / BIFF8, aba `Abastecimentos`).
+- [index.html](index.html) — Página **Início** para o Google Sites. Apresenta de forma sucinta os recursos do painel, dá crédito ao app Carango (`https://play.google.com/store/apps/details?id=br.com.carango&hl=pt_BR`) e contém a seção expansível **Metodologia, Regras e Detalhamento dos Cálculos** (com rolagem automática ao abrir), especificação do layout `.xls` e botão **Baixar Template .xls** (`buildTemplateXLS`, gerando arquivo BIFF8/OLE2 válido com registro `DIMENSIONS`).
+- [painel_consumo.html](painel_consumo.html) — Página **Painel Consumo** para o Google Sites. Painel interativo completo com dados iniciais embutidos e importação local de novos arquivos `.xls`/`.csv`.
+- [RBC4C57_2026-11-28_07-27-08.xls](RBC4C57_2026-11-28_07-27-08.xls) — Exportação de referência do app Carango (formato binário `CDFV2 Microsoft Excel` / BIFF8, aba `Abastecimentos`).
 
 ## Regras de Negócio e Arquitetura
 1. **Autocontido e Compatível com Google Sites**:
